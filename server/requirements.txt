@@ -1,0 +1,8 @@
+chromadb==1.0.20
+bm25s==0.2.13
+PyStemmer
+fastapi
+uvicorn
+transformers>=4.44
+torch
+numpy

@@ -1,0 +1,17 @@
+{
+ "id": "toukoursin/trial-scout-bench",
+ "title": "Trial Scout bench",
+ "code_file": "bench.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "competition_sources": [],
+ "dataset_sources": [],
+ "kernel_sources": [
+  "toukoursin/trial-scout-prep"
+ ],
+ "model_sources": []
+}
