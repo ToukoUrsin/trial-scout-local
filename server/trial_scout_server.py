@@ -51,16 +51,25 @@ if CFG.get('rerank_depth'):
 log.info('loaded %d trials, %d chunks, encoder %s, rerank %s', len(TR), col.count(), CFG['query_encoder'], CFG.get('rerank_depth'))
 
 def patient_facts(text):
+    """Age and sex from the note. Sex comes from how the note names the patient (\"60-year-old man\", \"74M\",
+    \"female\"), else from the majority of he/his vs she/her pronouns; relatives (wife, mother) are ignored."""
     t = text.lower(); age = None
-    m = re.search(r'(\d{1,3})[- ](?:year|yr)s?[- ]old', t) or re.search(r'(\d{1,3})\s*(?:yo|y/o|y\.o\.)\b', t) or re.search(r'aged? (\d{1,3})\b', t)
+    pats = (r'(\d{1,3})[- ](?:year|yr)s?[- ]old', r'(\d{1,3})[- ](?:year|yr)s? (?:man|woman|male|female|boy|girl)',
+            r'(\d{1,3})\s*(?:yo|y/o|y\.o\.)', r'\b(\d{1,3})\s?[mf]\b', r'aged? (\d{1,3})\b')
+    hits = [m for m in (re.search(p, t) for p in pats) if m]
+    m = min(hits, key=lambda h: h.start()) if hits else None  # the first age the note states
     if m: age = float(m.group(1))
     else:
-        m = re.search(r'(\d{1,2})[- ]month[- ]old', t)
+        m = re.search(r'(\d{1,2})[- ]months?[- ]old', t)
         if m: age = float(m.group(1)) / 12
         elif re.search(r'\b(newborn|neonate|infant)\b', t): age = 0.1
     sex = None
-    if re.search(r"\b(she|her|woman|female|girl|lady|mother|pregnan\w*|g\dp\d)\b", t): sex = 'Female'
-    if re.search(r"\b(he|his|him|man|male|boy|gentleman|father)\b", t): sex = 'Male' if sex is None else sex
+    m = re.search(r'\b(man|male|boy|gentleman|woman|female|girl|lady)\b', t[:300]) or re.search(r'\d\s*(?:yo|y/o|y\.o\.|years? old)?\s?([mf])\b', t[:300])
+    if m: sex = 'Female' if m.group(1) in ('woman', 'female', 'girl', 'lady', 'f') else 'Male'
+    else:
+        he = len(re.findall(r'\b(he|his|him)\b', t)); she = len(re.findall(r'\b(she|her|hers)\b', t))
+        if re.search(r'\b(pregnan\w*|g\dp\d)\b', t): she += 2
+        if he != she: sex = 'Male' if he > she else 'Female'
     return age, sex
 
 def body(doc, tr):

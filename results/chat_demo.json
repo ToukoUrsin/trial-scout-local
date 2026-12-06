@@ -25,5 +25,13 @@
   "note": "Yankee AI asks the model whether to use the enabled connector before answering"
  },
  "send_to_done_s": 696.5,
- "source": "llama-server and ollama_shim logs, recording frames.json marks"
+ "source": "llama-server and ollama_shim logs, recording frames.json marks",
+ "nist_labels_2022": {
+  "NCT00223743": 2,
+  "NCT00080366": 2,
+  "NCT00646451": 2
+ },
+ "nist_eligible_of_returned": 3,
+ "nist_labels_note": "qrels 2022, topic 38: 2 = eligible, 1 = excluded, 0 = not relevant",
+ "status_in_snapshot": "all three Completed in the April 2021 snapshot"
 }

@@ -56,5 +56,7 @@ ps = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'package_stats.
 if os.path.exists(ps): out['package'] = json.load(open(ps))
 cd = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'chat_demo.json')
 if os.path.exists(cd): out['chat_demo'] = json.load(open(cd))
+cn = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'condensed.json')
+if os.path.exists(cn): out['condensed'] = json.load(open(cn))
 if L: out['laptop'] = {k: v for k, v in L.items() if k != 'per_topic'}
 json.dump(out, open(sys.argv[5], 'w'), indent=1, ensure_ascii=False); print('ok', sys.argv[5])

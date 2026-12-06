@@ -1,4 +1,4 @@
-Privacy check, dell-win, 2026-12-06 (during the recorded query)
+Privacy check, dell-win, 2026-12-06 (during the recorded demo session: screen recording ran 00:59:28-01:12:02 UTC; the connection snapshot below is from 00:59:44 UTC, while the patient note was being typed, before it was sent)
 
 Windows Defender Firewall group TrialScoutDemo (outbound block):
 TrialScout demo: block outbound 1 app.exe | Outbound Block enabled=True | C:\Program Files\YankeeAI\app.exe
@@ -13,6 +13,7 @@ established: 5
 127.0.0.1: 5
 python
 yankeeai-backend
+Last line of the llama-server log at that moment (from the chat before the recorded one, hence a different token count):
 11.24.757.250 I slot      release: id  0 | task 234 | stop processing: n_tokens = 2726, truncated = 0
 
 Yankee AI backend log during the session: "Failed to flush telemetry (non-critical): All connection attempts failed"

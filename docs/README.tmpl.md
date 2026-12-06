@@ -15,7 +15,7 @@ Kaggle writeup: {{links.writeup}}
 ```
 Yankee AI (Windows, local GGUF model)
    │  POST http://127.0.0.1:8765/search {"query": <patient note>, "top_k": 5}      (Knowledge library)
-   │  MCP stdio: search_trials / get_trial / check_exclusions                    (Connector)
+   │  POST http://127.0.0.1:8765/mcp  search_trials / get_trial / check_exclusions (MCP connector, Remote Endpoint)
    ▼
 trial_scout_server.py  (FastAPI, 127.0.0.1 only, logs timings, never the note)
    1. age + sex parsed from the note (regex, local)
@@ -24,9 +24,12 @@ trial_scout_server.py  (FastAPI, 127.0.0.1 only, logs timings, never the note)
       trial score = best profile or inclusion chunk (exclusion criteria kept out of the match score)
    4. BM25 over full trial text, fused by reciprocal rank (k = {{pipeline.rrf_k}})
    5. trials whose age/sex limits exclude the patient moved down
-   6. MedCPT cross-encoder re-ranks the top {{pipeline.rerank_depth}}
+   6. MedCPT cross-encoder re-ranks the top {{pipeline.rerank_depth}} (benchmark; the laptop server uses --rerank-depth {{laptop.server_config.rerank_depth}})
    ▼
-5 trials with NCT id, status, age/sex fit, matching passage, exclusion to check, registry link
+up to {{chat_demo.max_results}} trials (--max-results; Yankee AI asks for 5) with NCT id, status, age/sex fit,
+matching passage, exclusion to check, registry link
+
+Yankee AI → Ollama provider → server/ollama_shim.py :11434 → llama-server :8081 (same Gemma GGUF, 8,192 context)
 ```
 
 Key idea: **eligibility-aware chunking.** Each chunk holds one field of the trial (profile, inclusion or exclusion) with a context header, instead of 1,000-character windows that mix inclusion and exclusion criteria. Exclusion criteria stay out of the match score and are shown to the clinician as the criterion to check (a penalty for matching exclusions was tried and made results worse). Full method and results: [docs/writeup.md](docs/writeup.md).
@@ -49,8 +52,14 @@ On a 2017 laptop (Intel i7-7820HQ, 4 cores, 16 GB RAM, CPU only, re-ranking the 
    python server/trial_scout_server.py --data DATA --rerank-depth 20   # http://127.0.0.1:8765 (CPU)
    python tools/eval_server.py --data DATA                  # laptop nDCG + latency
    ```
-3. **Yankee AI.** Bookshelf icon → Manage libraries → add `http://127.0.0.1:8765`. Tools → Settings → Connectors → Custom → Local CLI (stdio): command `python`, arguments `server/trial_scout_mcp.py`. Pick a local model under Models & Retrieval (we used `unsloth/gemma-4-E2B-it-GGUF` Q4_K_M).
-4. **Docs.** `tools/summarize.py` builds `results/numbers.json`; `tools/render_docs.py` fills README and writeup from it; `tools/figures.py` draws the figures.
+3. **Yankee AI 1.0.4.** Bookshelf icon → Manage libraries → add `http://127.0.0.1:8765`. Tools → Settings → Connectors → Custom → Remote Endpoint: `http://127.0.0.1:8765/mcp` (the app reports 3 tools). The Local CLI (stdio) route with command `python` starts the app's own bundled executable in 1.0.4, so use the HTTP endpoint; `server/trial_scout_mcp.py` is the stdio version for other MCP clients.
+4. **Model.** We used `unsloth/gemma-4-E2B-it-GGUF` Q4_K_M. Yankee AI's built-in runtime crashed on prompts over about 2,100 tokens on our laptop, so we run the same file in llama.cpp:
+   ```
+   llama-server -m gemma-4-E2B-it-Q4_K_M.gguf -c 8192 --port 8081 --jinja
+   python server/ollama_shim.py        # Ollama API on 127.0.0.1:11434 → llama-server
+   ```
+   Then Settings → Models & Retrieval → Ollama → Refresh Models → `gemma-4-e2b-it (llama.cpp)`.
+5. **Docs.** `tools/summarize.py` builds `results/numbers.json`; `tools/render_docs.py` fills README and writeup from it; `tools/figures.py` draws the figures.
 
 ## What is real and what is not
 
@@ -59,7 +68,7 @@ On a 2017 laptop (Intel i7-7820HQ, 4 cores, 16 GB RAM, CPU only, re-ranking the 
 
 ## Limits
 
-Ranks trials for a clinician to read; it does not decide eligibility and is not a medical device. Trial statuses are from 2021. Age and sex parsing is a regex. Laptop numbers are from one machine.
+Ranks trials for a clinician to read; it does not decide eligibility and is not a medical device. The index is the TREC judged pool ({{data.trials|int}} trials), not the full registry, so absolute scores are not comparable with published TREC runs. Trial statuses are from 2021 and there is no recruiting filter yet. Age and sex parsing is a regex. Laptop numbers are from one machine; on its 2017 CPU a chat answer takes minutes, almost all of it token generation.
 
 ## Licence
 
