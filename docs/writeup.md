@@ -26,7 +26,7 @@ The same pattern fits any domain where the query is the secret: a lawyer's case 
 
 We index the union of all judged trials, so every judged trial can be retrieved and every retrieved trial has a label. This pool is much smaller than the full registry snapshot the track distributes, so our absolute nDCG values are not comparable with published TREC runs over the full corpus; every comparison in this writeup is between configurations on the same pool. The TREC patients are synthetic, which is why we can publish them; the method needs no patient data to build the index.
 
-**Evaluation protocol.** All design choices (embedding model, chunking, exclusion penalty, fusion constant, re-ranking depth) are tuned on the 75 TREC 2021 patients only. The 50 TREC 2022 patients are held out and reported once. Metrics: nDCG@10 with the official graded gains (eligible = 2, excluded = 1), precision@10 counting only eligible trials, and recall@100. Differences use a paired bootstrap over patients (2,000 resamples).
+**Evaluation protocol.** All design choices (embedding model, chunking, exclusion penalty, fusion constant, re-ranking depth) are tuned on the 75 TREC 2021 patients only. The 50 TREC 2022 patients are held out and reported once. Metrics: nDCG@10 on the official graded labels (eligible = 2, excluded = 1, not relevant = 0) with exponential gain 2^label − 1, as in trec_eval, precision@10 counting only eligible trials, and recall@100. Differences use a paired bootstrap over patients (2,000 resamples).
 
 ## 3. Chunking: follow the structure of a trial record
 
@@ -63,7 +63,7 @@ Field chunking helps every encoder on both years: +0.055 to +0.082 nDCG@10 on th
 On top of the best dense model (`bge_base+field`) the pipeline adds:
 
 1. **BM25 hybrid.** BM25 over the full trial text (k1 1.2, b 0.75, stemming), fused with the dense ranking by reciprocal-rank fusion (k = 100, tuned on 2021). Exact terms such as drug names and gene variants are where dense models slip.
-2. **Demographic filter.** Age and sex are parsed from the note with a few local regular expressions (sex from how the note names the patient, "60-year-old man" or "74M", else from the majority of pronouns, so a mentioned wife or mother does not count; an earlier version gave the wrong sex for 7 of 125 patients, missed it for 2 and missed the age for 4; it was fixed before the final run) (age found for 125 of 125 patients, sex for 125). Trials whose age range or sex excludes the patient move below the rest. The same fields sit in Chroma metadata (section 5 explains why the server does not filter inside Chroma).
+2. **Demographic filter.** Age and sex are parsed from the note with a few local regular expressions (sex from how the note names the patient, "60-year-old man" or "74M", else from the majority of pronouns, so a mentioned wife or mother does not count; an earlier version gave the wrong sex for 7 of 125 patients, missed it for 2 and missed the age for 4; it was fixed before the final run; those errors were found by reading the parser output on all 125 notes, held-out ones included, so the 2022 notes were seen for this input-side fix, though no ranking choice was made on them) (age found for 125 of 125 patients, sex for 125). Trials whose age range or sex excludes the patient move below the rest. The same fields sit in Chroma metadata (section 5 explains why the server does not filter inside Chroma).
 3. **Cross-encoder re-ranking.** The top candidates are re-scored by NCBI's MedCPT cross-encoder on the patient note against the trial profile and inclusion criteria. Depths 10, 20 and 50 were tried on 2021.
 
 | configuration | nDCG@10 2021 (tune) | nDCG@10 2022 (held out) | P@10 2022 | R@100 2022 |
@@ -86,7 +86,7 @@ The final pipeline, picked on 2021 alone, is `hybrid+filter+rerank50`. On the he
 
 * **Collection.** `trials_M16` in Chroma 1.0.20, cosine space, 172,785 vectors from `bge_base+field`, stored with the chunk text. Persisted size 2,421 MB on disk after SQLite VACUUM (3,785 MB as first written, which still held the deleted M 32 build).
 * **Metadata per chunk.** `nct_id`, `field` (profile / inclusion / exclusion), `gender`, `min_age`, `max_age` (missing limits stored as -1 and 999 so range filters work), `status`, `phase`, `title`. IDs are `NCT…#chunk`.
-* **HNSW build.** We built the index twice on Kaggle, M 16 with ef_construction 100 and M 32 with ef_construction 200, and measured recall@50 against exact search over the same vectors for all 125 patients:
+* **HNSW build.** We built the index twice on Kaggle, M 16 with ef_construction 100 and M 32 with ef_construction 200, both created with ef_search 100 (a value given at creation applies; see the pitfall below), and measured recall@50 against exact search over the same vectors for all 125 patients:
 
 | build | recall@50 vs exact (ef_search 100) | median ms | build time |
 |---|---|---|---|
@@ -149,3 +149,5 @@ The patients are synthetic TREC cases and the registry is the April 2021 snapsho
 3. On the PC: `pip install -r server/requirements.txt`, download the dataset, `python server/trial_scout_server.py --data DATA`, add `http://127.0.0.1:8765` as a Knowledge library in Yankee AI, add `http://127.0.0.1:8765/mcp` as a Remote Endpoint connector. If the built-in model fails on long prompts, run `llama-server -m <the same .gguf> -c 8192 --port 8081 --jinja` and `python server/ollama_shim.py`, then pick Ollama → gemma-4-e2b-it (llama.cpp) in Settings → Models & Retrieval. `tools/eval_server.py` reproduces the laptop numbers.
 
 Every number in this writeup is generated from `numbers.json` by `tools/render_docs.py`.
+
+**Licences.** Trial Scout code: MIT. Chroma: Apache 2.0. BGE models: MIT. The MedCPT cross-encoder is a United States Government Work released by NCBI with no restriction on use (public-domain notice in github.com/ncbi/MedCPT), so it does not limit commercial use. TREC topics and qrels and the ClinicalTrials.gov records are public.
