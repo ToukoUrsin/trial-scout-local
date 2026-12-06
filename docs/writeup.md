@@ -4,7 +4,7 @@
 
 **Team:** Touko Ursin (solo), university student (Aalto University), Helsinki, Finland. Built by Touko Ursin with AI agents (Claude).
 
-**Links:** code (MIT) https://github.com/ToukoUrsin/trial-scout-local · vector DB + data https://www.kaggle.com/datasets/toukoursin/trial-scout-chroma-db-of-48714-clinical-trials · video (YouTube link added at submission)
+**Links:** code (MIT) https://github.com/ToukoUrsin/trial-scout-local · vector DB + data https://www.kaggle.com/datasets/toukoursin/trial-scout-chroma-db-of-48714-clinical-trials · video https://youtu.be/Iqq9A0h6TkA
 
 ---
 

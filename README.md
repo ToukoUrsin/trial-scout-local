@@ -4,9 +4,9 @@ Private clinical-trial matching on your own PC: a local Chroma DB of 48,714 Clin
 
 **Result.** On 50 held-out TREC Clinical Trials 2022 patients, the pipeline (picked on the 2021 patients only) reaches **nDCG@10 0.608**, against 0.192 for Yankee AI's default retrieval settings (Multilingual MiniLM, 1,000-character recursive chunks) and 0.297 for BM25. Paired bootstrap difference vs. the Yankee default: +0.416 (95% CI +0.339 to +0.487). Every number here comes from [results/numbers.json](results/numbers.json).
 
-Video (Part 1: vector DB, Part 2: Yankee AI demo): (YouTube link added at submission)
+Video (Part 1: vector DB, Part 2: Yankee AI demo): https://youtu.be/Iqq9A0h6TkA
 Vector DB and data: https://www.kaggle.com/datasets/toukoursin/trial-scout-chroma-db-of-48714-clinical-trials
-Kaggle writeup: (Kaggle writeup link added at submission)
+Kaggle writeup: https://www.kaggle.com/competitions/privacy-first-agentic-ai/writeups/trial-scout-private-clinical-trial-matching-with
 
 ## How it works
 
