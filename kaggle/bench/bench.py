@@ -5,7 +5,13 @@ subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'chromadb==1.0.20'
 import numpy as np, torch
 import bm25s, Stemmer, chromadb
 from transformers import AutoTokenizer, AutoModel, AutoModelForSequenceClassification
-IN = next(p for p in ['/kaggle/input/trial-scout-prep', 'out'] if os.path.isdir(p))
+def _find_in():
+    for root, dirs, files in os.walk('/kaggle/input'):
+        if 'topics.jsonl' in files and 'trials.jsonl' in files:
+            return root
+    return 'out'
+IN = _find_in()
+print('IN =', IN, flush=True)
 OUT = '/kaggle/working' if os.path.isdir('/kaggle/working') else 'bench_out'
 os.makedirs(f'{OUT}/runs', exist_ok=True)
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'

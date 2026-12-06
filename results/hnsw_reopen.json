@@ -1,0 +1,56 @@
+{
+ "n_vectors": 172785,
+ "n_queries": 125,
+ "sweep": {
+  "modify_only_ef10": {
+   "recall50_vs_exact": 0.984,
+   "p50_ms": 5.045500001870096,
+   "stored_ef": 10
+  },
+  "modify_only_ef50": {
+   "recall50_vs_exact": 0.984,
+   "p50_ms": 4.43289999384433,
+   "stored_ef": 50
+  },
+  "modify_only_ef100": {
+   "recall50_vs_exact": 0.984,
+   "p50_ms": 4.905799985863268,
+   "stored_ef": 100
+  },
+  "modify_only_ef200": {
+   "recall50_vs_exact": 0.984,
+   "p50_ms": 4.57230000756681,
+   "stored_ef": 200
+  },
+  "modify_only_ef400": {
+   "recall50_vs_exact": 0.984,
+   "p50_ms": 4.603500012308359,
+   "stored_ef": 400
+  },
+  "modify_then_reopen_ef10": {
+   "recall50_vs_exact": 0.87712,
+   "p50_ms": 3.374499996425584,
+   "stored_ef": 10
+  },
+  "modify_then_reopen_ef50": {
+   "recall50_vs_exact": 0.87728,
+   "p50_ms": 3.5439000057522207,
+   "stored_ef": 50
+  },
+  "modify_then_reopen_ef100": {
+   "recall50_vs_exact": 0.9473600000000002,
+   "p50_ms": 3.881499986164272,
+   "stored_ef": 100
+  },
+  "modify_then_reopen_ef200": {
+   "recall50_vs_exact": 0.984,
+   "p50_ms": 4.950300004566088,
+   "stored_ef": 200
+  },
+  "modify_then_reopen_ef400": {
+   "recall50_vs_exact": 0.9950399999999999,
+   "p50_ms": 6.685300002573058,
+   "stored_ef": 400
+  }
+ }
+}

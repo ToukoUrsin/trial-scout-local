@@ -1,0 +1,68 @@
+# Trial Scout
+
+Private clinical-trial matching on your own PC: a local Chroma DB of {{data.trials|int}} ClinicalTrials.gov trials, plugged into the Yankee AI desktop agent as a Knowledge library and an MCP connector. The patient note never leaves the machine.
+
+**Result.** On 50 held-out TREC Clinical Trials 2022 patients, the pipeline (picked on the 2021 patients only) reaches **nDCG@10 {{derived.heldout_ndcg_final|.3f}}**, against {{derived.heldout_ndcg_yd|.3f}} for Yankee AI's default retrieval settings (Multilingual MiniLM, 1,000-character recursive chunks) and {{derived.heldout_ndcg_bm25|.3f}} for BM25. Paired bootstrap difference vs. the Yankee default: {{derived.boot_yd_heldout.mean_diff|+.3f}} (95% CI {{derived.boot_yd_heldout.ci_low|+.3f}} to {{derived.boot_yd_heldout.ci_high|+.3f}}). Every number here comes from [results/numbers.json](results/numbers.json).
+
+Video (Part 1: vector DB, Part 2: Yankee AI demo): {{links.video}}
+Vector DB and data: {{links.dataset}}
+Kaggle writeup: {{links.writeup}}
+
+## How it works
+
+![Architecture](docs/fig_architecture.png)
+
+```
+Yankee AI (Windows, local GGUF model)
+   │  POST http://127.0.0.1:8765/search {"query": <patient note>, "top_k": 5}      (Knowledge library)
+   │  MCP stdio: search_trials / get_trial / check_exclusions                    (Connector)
+   ▼
+trial_scout_server.py  (FastAPI, 127.0.0.1 only, logs timings, never the note)
+   1. age + sex parsed from the note (regex, local)
+   2. query embedding ({{pipeline.query_encoder}}, CPU)
+   3. Chroma DB  {{chroma.collection}}: top {{pipeline.dense_chunks}} field chunks (HNSW, cosine)
+      trial score = best profile or inclusion chunk (exclusion criteria kept out of the match score)
+   4. BM25 over full trial text, fused by reciprocal rank (k = {{pipeline.rrf_k}})
+   5. trials whose age/sex limits exclude the patient moved down
+   6. MedCPT cross-encoder re-ranks the top {{pipeline.rerank_depth}}
+   ▼
+5 trials with NCT id, status, age/sex fit, matching passage, exclusion to check, registry link
+```
+
+Key idea: **eligibility-aware chunking.** Each chunk holds one field of the trial (profile, inclusion or exclusion) with a context header, instead of 1,000-character windows that mix inclusion and exclusion criteria. Exclusion criteria stay out of the match score and are shown to the clinician as the criterion to check (a penalty for matching exclusions was tried and made results worse). Full method and results: [docs/writeup.md](docs/writeup.md).
+
+## Results (nDCG@10; tune = TREC 2021, held out = TREC 2022)
+
+{{derived.pipeline_table}}
+
+All configurations: [docs/writeup.md](docs/writeup.md), run files in `results/runs/`.
+
+On a 2017 laptop (Intel i7-7820HQ, 4 cores, 16 GB RAM, CPU only, re-ranking the top {{laptop.server_config.rerank_depth}}) the running server, called over HTTP like Yankee AI calls it: nDCG@10 {{laptop.heldout_2022.ndcg10|.3f}} on the 2022 patients, median {{laptop.latency_ms.p50|,.0f}} ms per query.
+
+## Reproduce
+
+1. **Data + benchmark (Kaggle, free T4).** Run `kaggle/prep/prep.py` (downloads TREC CT 2021/2022 topics and qrels, the ClinicalTrials.gov 2021-04-27 snapshot) then `kaggle/bench/bench.py`. The second writes `numbers.json`, `runs/`, `chroma_db.zip`, `bm25_index/`, `golden_set.jsonl`. Public notebooks: `toukoursin/trial-scout-prep`, `toukoursin/trial-scout-bench`.
+2. **Local server (Windows or Linux, Python 3.12).**
+   ```
+   pip install -r server/requirements.txt
+   # DATA = the Kaggle dataset: chroma_db/, bm25_index/, trials.jsonl, pipeline.json
+   python server/trial_scout_server.py --data DATA --rerank-depth 20   # http://127.0.0.1:8765 (CPU)
+   python tools/eval_server.py --data DATA                  # laptop nDCG + latency
+   ```
+3. **Yankee AI.** Bookshelf icon → Manage libraries → add `http://127.0.0.1:8765`. Tools → Settings → Connectors → Custom → Local CLI (stdio): command `python`, arguments `server/trial_scout_mcp.py`. Pick a local model under Models & Retrieval (we used `unsloth/gemma-4-E2B-it-GGUF` Q4_K_M).
+4. **Docs.** `tools/summarize.py` builds `results/numbers.json`; `tools/render_docs.py` fills README and writeup from it; `tools/figures.py` draws the figures.
+
+## What is real and what is not
+
+* Real: the {{data.trials|int}} trial records (ClinicalTrials.gov, April 2021 snapshot), NIST relevance judgments, all measurements, the Yankee AI app and its request format (captured live: `docs/yankee_kl_contract.txt`).
+* Synthetic: the patients. TREC topics are case descriptions written by medical experts, not real people. No real patient data was used anywhere.
+
+## Limits
+
+Ranks trials for a clinician to read; it does not decide eligibility and is not a medical device. Trial statuses are from 2021. Age and sex parsing is a regex. Laptop numbers are from one machine.
+
+## Licence
+
+MIT. Data: ClinicalTrials.gov (public domain, U.S. NLM); TREC Clinical Trials topics and qrels (NIST, public). Models: BAAI/bge (MIT), NCBI MedCPT (licence "other", see its model card), Gemma 4 E2B GGUF (Apache-2.0 per its model card).
+
+Built by Touko Ursin with AI agents (Claude).

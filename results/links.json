@@ -1,0 +1,7 @@
+{
+ "repo": "https://github.com/ToukoUrsin/trial-scout-local",
+ "dataset": "https://www.kaggle.com/datasets/toukoursin/trial-scout-chroma-db-of-48714-clinical-trials",
+ "video": "(YouTube link added at submission)",
+ "writeup": "(Kaggle writeup link added at submission)",
+ "bench": "https://www.kaggle.com/code/toukoursin/trial-scout-bench"
+}

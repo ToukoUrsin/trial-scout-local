@@ -6,3 +6,4 @@ uvicorn
 transformers>=4.44
 torch
 numpy
+mcp

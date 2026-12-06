@@ -1,0 +1,640 @@
+{
+ "generated_at_utc": "2026-12-05T21:05:04Z",
+ "gpu": "Tesla T4",
+ "data": {
+  "trials": 48714,
+  "topics": 125,
+  "topics_2021": 75,
+  "topics_2022": 50,
+  "judgments": 71226,
+  "labels": {
+   "1": 9055,
+   "0": 52662,
+   "2": 9509
+  },
+  "recursive_chunks": 271497,
+  "field_chunks": 172785,
+  "patient_facts_coverage": {
+   "age_found": 121,
+   "sex_found": 123,
+   "topics": 125
+  }
+ },
+ "results": {
+  "bm25": {
+   "desc": "BM25 (k1=1.2, b=0.75, Porter stemming, English stopwords) over the whole trial text",
+   "all": {
+    "ndcg10": 0.32405806420067135,
+    "p10": 0.224,
+    "rr": 0.4117373381839491,
+    "r100": 0.212547878189414
+   },
+   "tune_2021": {
+    "ndcg10": 0.34218031839677016,
+    "p10": 0.224,
+    "rr": 0.400923580967057,
+    "r100": 0.2246555354740044
+   },
+   "heldout_2022": {
+    "ndcg10": 0.29687468290652325,
+    "p10": 0.22400000000000003,
+    "rr": 0.42795797400928715,
+    "r100": 0.19438639226252835
+   }
+  },
+  "minilm_multi+recursive": {
+   "desc": "Yankee AI's default embedding (Multilingual MiniLM L12); recursive chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.1933833903010106,
+    "p10": 0.1424,
+    "rr": 0.29248165699182255,
+    "r100": 0.12667513978264774
+   },
+   "tune_2021": {
+    "ndcg10": 0.1939867842312375,
+    "p10": 0.13466666666666666,
+    "rr": 0.28548974006912003,
+    "r100": 0.1284184464722565
+   },
+   "heldout_2022": {
+    "ndcg10": 0.19247829940567024,
+    "p10": 0.154,
+    "rr": 0.3029695323758762,
+    "r100": 0.12406017974823463
+   }
+  },
+  "minilm_multi+field": {
+   "desc": "Yankee AI's default embedding (Multilingual MiniLM L12); field chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.2627356937776644,
+    "p10": 0.196,
+    "rr": 0.369182344710853,
+    "r100": 0.17706460853235415
+   },
+   "tune_2021": {
+    "ndcg10": 0.2623091566972418,
+    "p10": 0.18533333333333335,
+    "rr": 0.34404056655696,
+    "r100": 0.17732082107691552
+   },
+   "heldout_2022": {
+    "ndcg10": 0.2633754993982983,
+    "p10": 0.212,
+    "rr": 0.4068950119416925,
+    "r100": 0.17668028971551217
+   }
+  },
+  "bge_small+recursive": {
+   "desc": "BGE small (Yankee AI option); recursive chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.3662298115206618,
+    "p10": 0.26880000000000004,
+    "rr": 0.4714957223169446,
+    "r100": 0.25989978336494923
+   },
+   "tune_2021": {
+    "ndcg10": 0.3492220255389558,
+    "p10": 0.24400000000000002,
+    "rr": 0.4356030230972171,
+    "r100": 0.26106201218726915
+   },
+   "heldout_2022": {
+    "ndcg10": 0.3917414904932209,
+    "p10": 0.306,
+    "rr": 0.5253347711465358,
+    "r100": 0.25815644013146943
+   }
+  },
+  "bge_small+field": {
+   "desc": "BGE small (Yankee AI option); field chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.4185256289596977,
+    "p10": 0.31199999999999994,
+    "rr": 0.5284364625604746,
+    "r100": 0.30692942922050376
+   },
+   "tune_2021": {
+    "ndcg10": 0.39988161963804236,
+    "p10": 0.2826666666666666,
+    "rr": 0.4862186396214049,
+    "r100": 0.30998746989773873
+   },
+   "heldout_2022": {
+    "ndcg10": 0.44649164294218074,
+    "p10": 0.35600000000000004,
+    "rr": 0.5917631969690793,
+    "r100": 0.3023423682046514
+   }
+  },
+  "bge_base+recursive": {
+   "desc": "BGE base (Yankee AI option); recursive chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.372012137358673,
+    "p10": 0.27359999999999995,
+    "rr": 0.4801673655852665,
+    "r100": 0.29482973810762053
+   },
+   "tune_2021": {
+    "ndcg10": 0.34631650801541486,
+    "p10": 0.24,
+    "rr": 0.4481168707958284,
+    "r100": 0.29444390637396467
+   },
+   "heldout_2022": {
+    "ndcg10": 0.41055558137356024,
+    "p10": 0.324,
+    "rr": 0.5282431077694235,
+    "r100": 0.2954084857081044
+   }
+  },
+  "bge_base+field": {
+   "desc": "BGE base (Yankee AI option); field chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.44162157792830525,
+    "p10": 0.3423999999999999,
+    "rr": 0.5305066342026595,
+    "r100": 0.335400282926412
+   },
+   "tune_2021": {
+    "ndcg10": 0.40796978352004865,
+    "p10": 0.29466666666666663,
+    "rr": 0.48170701572980307,
+    "r100": 0.33566564339455257
+   },
+   "heldout_2022": {
+    "ndcg10": 0.49209926954069017,
+    "p10": 0.414,
+    "rr": 0.6037060619119443,
+    "r100": 0.3350022422242011
+   }
+  },
+  "medcpt+recursive": {
+   "desc": "MedCPT (NCBI, trained on PubMed search logs; separate query and article encoders); recursive chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.19884260171159587,
+    "p10": 0.14640000000000003,
+    "rr": 0.3130820763165306,
+    "r100": 0.12916375742128075
+   },
+   "tune_2021": {
+    "ndcg10": 0.19256430043396858,
+    "p10": 0.132,
+    "rr": 0.299710211940951,
+    "r100": 0.13235165364921003
+   },
+   "heldout_2022": {
+    "ndcg10": 0.20826005362803685,
+    "p10": 0.168,
+    "rr": 0.33313987287990005,
+    "r100": 0.12438191307938692
+   }
+  },
+  "medcpt+field": {
+   "desc": "MedCPT (NCBI, trained on PubMed search logs; separate query and article encoders); field chunking; trial score = best chunk",
+   "all": {
+    "ndcg10": 0.2816750669462174,
+    "p10": 0.2216,
+    "rr": 0.40718562664005087,
+    "r100": 0.1997457915874615
+   },
+   "tune_2021": {
+    "ndcg10": 0.2778715974370025,
+    "p10": 0.20533333333333334,
+    "rr": 0.4434673846045956,
+    "r100": 0.19673538287763204
+   },
+   "heldout_2022": {
+    "ndcg10": 0.2873802712100397,
+    "p10": 0.24600000000000002,
+    "rr": 0.3527629896932336,
+    "r100": 0.20426140465220577
+   }
+  },
+  "hybrid": {
+   "desc": "Reciprocal-rank fusion of BM25 and bge_base+field (exclusion lambda=0.0), k=100 tuned on 2021",
+   "all": {
+    "ndcg10": 0.4743265436385182,
+    "p10": 0.3544,
+    "rr": 0.5727258176408219,
+    "r100": 0.32901103364971274
+   },
+   "tune_2021": {
+    "ndcg10": 0.45416012667114963,
+    "p10": 0.32,
+    "rr": 0.5198186306117537,
+    "r100": 0.3368270320762308
+   },
+   "heldout_2022": {
+    "ndcg10": 0.5045761690895708,
+    "p10": 0.4059999999999999,
+    "rr": 0.6520865981844243,
+    "r100": 0.31728703600993546
+   }
+  },
+  "hybrid+filter": {
+   "desc": "hybrid, then trials whose sex or age range excludes the patient (parsed from the note) moved below the rest",
+   "all": {
+    "ndcg10": 0.49496090199686,
+    "p10": 0.3872,
+    "rr": 0.6181051663602574,
+    "r100": 0.3061317763049408
+   },
+   "tune_2021": {
+    "ndcg10": 0.4683010609460726,
+    "p10": 0.34933333333333333,
+    "rr": 0.5511982607248617,
+    "r100": 0.3080368839848998
+   },
+   "heldout_2022": {
+    "ndcg10": 0.5349506635730408,
+    "p10": 0.4439999999999999,
+    "rr": 0.7184655248133509,
+    "r100": 0.30327411478500255
+   }
+  },
+  "hybrid+filter+rerank10": {
+   "desc": "hybrid+filter, top 10 re-ordered by the MedCPT cross-encoder",
+   "all": {
+    "ndcg10": 0.5052213869146928,
+    "p10": 0.3872,
+    "rr": 0.6479813568364479,
+    "r100": 0.3061317763049408
+   },
+   "tune_2021": {
+    "ndcg10": 0.48453665752511765,
+    "p10": 0.34933333333333333,
+    "rr": 0.6001982607248617,
+    "r100": 0.3080368839848998
+   },
+   "heldout_2022": {
+    "ndcg10": 0.5362484809990554,
+    "p10": 0.4439999999999999,
+    "rr": 0.7196560010038272,
+    "r100": 0.30327411478500255
+   }
+  },
+  "hybrid+filter+rerank20": {
+   "desc": "hybrid+filter, top 20 re-ordered by the MedCPT cross-encoder",
+   "all": {
+    "ndcg10": 0.5356758412697671,
+    "p10": 0.4135999999999999,
+    "rr": 0.6884147559450792,
+    "r100": 0.3061317763049408
+   },
+   "tune_2021": {
+    "ndcg10": 0.5070705727585573,
+    "p10": 0.36666666666666664,
+    "rr": 0.6166605693713808,
+    "r100": 0.3080368839848998
+   },
+   "heldout_2022": {
+    "ndcg10": 0.5785837440365814,
+    "p10": 0.484,
+    "rr": 0.7960460358056267,
+    "r100": 0.30327411478500255
+   }
+  },
+  "hybrid+filter+rerank50": {
+   "desc": "hybrid+filter, top 50 re-ordered by the MedCPT cross-encoder",
+   "all": {
+    "ndcg10": 0.5576374691693646,
+    "p10": 0.4455999999999999,
+    "rr": 0.7194315754421018,
+    "r100": 0.3061317763049408
+   },
+   "tune_2021": {
+    "ndcg10": 0.5247584112919689,
+    "p10": 0.39199999999999996,
+    "rr": 0.6729573876415982,
+    "r100": 0.3080368839848998
+   },
+   "heldout_2022": {
+    "ndcg10": 0.6069560559854582,
+    "p10": 0.5259999999999999,
+    "rr": 0.7891428571428571,
+    "r100": 0.30327411478500255
+   }
+  }
+ },
+ "best_dense_on_2021": "bge_base+field",
+ "exclusion_lambda_sweep_2021": {
+  "0.0": 0.40796978352004865,
+  "0.05": 0.370327953728089,
+  "0.1": 0.2855376870603678,
+  "0.2": 0.21757225561442842,
+  "0.3": 0.21353808423541779
+ },
+ "rrf_k_sweep_2021": {
+  "10": 0.4198648265980326,
+  "30": 0.43588019056382127,
+  "60": 0.4506683720727404,
+  "100": 0.45416012667114963
+ },
+ "final_pipeline": "hybrid+filter+rerank50",
+ "yankee_default_baseline": "minilm_multi+recursive",
+ "paired_bootstrap": {
+  "hybrid+filter+rerank50_vs_bm25_all": {
+   "mean_diff": 0.23357940496869323,
+   "ci_low": 0.18858427894758933,
+   "ci_high": 0.2783992709238765,
+   "p_le_0": 0.0
+  },
+  "hybrid+filter+rerank50_vs_bm25_heldout_2022": {
+   "mean_diff": 0.31008137307893496,
+   "ci_low": 0.24777993031998607,
+   "ci_high": 0.37444803727084663,
+   "p_le_0": 0.0
+  },
+  "hybrid+filter+rerank50_vs_minilm_multi+recursive_all": {
+   "mean_diff": 0.3642540788683541,
+   "ci_low": 0.3165382802059143,
+   "ci_high": 0.4114993919355992,
+   "p_le_0": 0.0
+  },
+  "hybrid+filter+rerank50_vs_minilm_multi+recursive_heldout_2022": {
+   "mean_diff": 0.4144777565797881,
+   "ci_low": 0.3385134280642215,
+   "ci_high": 0.48505788936253197,
+   "p_le_0": 0.0
+  }
+ },
+ "encode_seconds": {
+  "minilm_multi/recursive": 221.7,
+  "minilm_multi/field": 126.3,
+  "bge_small/recursive": 596.1,
+  "bge_small/field": 269.7,
+  "bge_base/recursive": 1277.8,
+  "bge_base/field": 583.3,
+  "medcpt/recursive": 1068.5,
+  "medcpt/field": 481.2
+ },
+ "chroma": {
+  "version": "1.0.20",
+  "collection": "trials_M16",
+  "db_bytes": 3785191052,
+  "hnsw_sweep": {
+   "M16_efc100_ef10": {
+    "recall50_vs_exact": 0.9470400000000003,
+    "p50_ms": 2.195596694946289,
+    "p95_ms": 2.479410171508789,
+    "build_s": 341.4
+   },
+   "M16_efc100_ef25": {
+    "recall50_vs_exact": 0.9470400000000003,
+    "p50_ms": 2.1975040435791016,
+    "p95_ms": 2.708339691162109,
+    "build_s": 341.4
+   },
+   "M16_efc100_ef50": {
+    "recall50_vs_exact": 0.9470400000000003,
+    "p50_ms": 2.241849899291992,
+    "p95_ms": 3.2279491424560542,
+    "build_s": 341.4
+   },
+   "M16_efc100_ef100": {
+    "recall50_vs_exact": 0.9470400000000003,
+    "p50_ms": 2.2258758544921875,
+    "p95_ms": 2.5807857513427734,
+    "build_s": 341.4
+   },
+   "M16_efc100_ef200": {
+    "recall50_vs_exact": 0.9470400000000003,
+    "p50_ms": 2.178668975830078,
+    "p95_ms": 2.442026138305664,
+    "build_s": 341.4
+   },
+   "M16_where_filter": {
+    "p50_ms": 1415.4486656188965
+   },
+   "M32_efc200_ef10": {
+    "recall50_vs_exact": 0.9736,
+    "p50_ms": 2.5615692138671875,
+    "p95_ms": 2.9911041259765625,
+    "build_s": 431.6
+   },
+   "M32_efc200_ef25": {
+    "recall50_vs_exact": 0.9736,
+    "p50_ms": 2.605438232421875,
+    "p95_ms": 3.1714916229248042,
+    "build_s": 431.6
+   },
+   "M32_efc200_ef50": {
+    "recall50_vs_exact": 0.9736,
+    "p50_ms": 2.545595169067383,
+    "p95_ms": 3.0584335327148438,
+    "build_s": 431.6
+   },
+   "M32_efc200_ef100": {
+    "recall50_vs_exact": 0.9736,
+    "p50_ms": 2.572298049926758,
+    "p95_ms": 3.619575500488281,
+    "build_s": 431.6
+   },
+   "M32_efc200_ef200": {
+    "recall50_vs_exact": 0.9736,
+    "p50_ms": 2.599954605102539,
+    "p95_ms": 3.1160831451416016,
+    "build_s": 431.6
+   },
+   "M32_where_filter": {
+    "p50_ms": 2520.6544399261475
+   }
+  }
+ },
+ "derived": {
+  "heldout_ndcg_final": 0.6069560559854582,
+  "heldout_p10_final": 0.5259999999999999,
+  "heldout_ndcg_yd": 0.19247829940567024,
+  "heldout_p10_yd": 0.154,
+  "heldout_ndcg_bm25": 0.29687468290652325,
+  "heldout_gain_vs_yd_x": 3.1533739536332264,
+  "boot_yd_heldout": {
+   "mean_diff": 0.4144777565797881,
+   "ci_low": 0.3385134280642215,
+   "ci_high": 0.48505788936253197,
+   "p_le_0": 0.0
+  },
+  "boot_bm25_heldout": {
+   "mean_diff": 0.31008137307893496,
+   "ci_low": 0.24777993031998607,
+   "ci_high": 0.37444803727084663,
+   "p_le_0": 0.0
+  },
+  "boot_yd_all": {
+   "mean_diff": 0.3642540788683541,
+   "ci_low": 0.3165382802059143,
+   "ci_high": 0.4114993919355992,
+   "p_le_0": 0.0
+  },
+  "boot_bm25_all": {
+   "mean_diff": 0.23357940496869323,
+   "ci_low": 0.18858427894758933,
+   "ci_high": 0.2783992709238765,
+   "p_le_0": 0.0
+  },
+  "field_gain_min": 0.054750152448959866,
+  "field_gain_max": 0.08154368816712992,
+  "best_lambda": 0.0,
+  "lambda_sweep": "λ 0: 0.408, λ 0.05: 0.370, λ 0.1: 0.286, λ 0.2: 0.218, λ 0.3: 0.214",
+  "best_rrf_k": 100,
+  "ablation_table": "| configuration | nDCG@10 2021 (tune) | nDCG@10 2022 (held out) | P@10 2022 | R@100 2022 |\n|---|---|---|---|---|\n| BM25 (no vectors) | 0.342 | 0.297 | 0.224 | 0.194 |\n| Multilingual MiniLM L12 (Yankee default), recursive chunks | 0.194 | 0.192 | 0.154 | 0.124 |\n| Multilingual MiniLM L12 (Yankee default), field chunks | 0.262 | 0.263 | 0.212 | 0.177 |\n| BGE small en v1.5, recursive chunks | 0.349 | 0.392 | 0.306 | 0.258 |\n| BGE small en v1.5, field chunks | 0.400 | 0.446 | 0.356 | 0.302 |\n| BGE base en v1.5, recursive chunks | 0.346 | 0.411 | 0.324 | 0.295 |\n| BGE base en v1.5, field chunks | 0.408 | 0.492 | 0.414 | 0.335 |\n| MedCPT query/article, recursive chunks | 0.193 | 0.208 | 0.168 | 0.124 |\n| MedCPT query/article, field chunks | 0.278 | 0.287 | 0.246 | 0.204 |",
+  "pipeline_table": "| configuration | nDCG@10 2021 (tune) | nDCG@10 2022 (held out) | P@10 2022 | R@100 2022 |\n|---|---|---|---|---|\n| Yankee default (MiniLM, recursive) | 0.194 | 0.192 | 0.154 | 0.124 |\n| best dense (bge_base+field) | 0.408 | 0.492 | 0.414 | 0.335 |\n| hybrid | 0.454 | 0.505 | 0.406 | 0.317 |\n| hybrid+filter | 0.468 | 0.535 | 0.444 | 0.303 |\n| hybrid+filter+rerank10 | 0.485 | 0.536 | 0.444 | 0.303 |\n| hybrid+filter+rerank20 | 0.507 | 0.579 | 0.484 | 0.303 |\n| **hybrid+filter+rerank50** (final) | 0.525 | 0.607 | 0.526 | 0.303 |",
+  "hnsw_m_table": "| build | recall@50 vs exact (ef_search 100) | median ms | build time |\n|---|---|---|---|\n| M 16, ef_construction 100 | 0.947 | 2.2 | 341 s |\n| M 32, ef_construction 200 | 0.974 | 2.6 | 432 s |",
+  "hnsw_m16_recall": 0.9470400000000003,
+  "hnsw_m32_recall": 0.9736,
+  "hnsw_table": "| ef_search | recall@50, ef set without reload | recall@50, index reopened | median ms (reopened) |\n|---|---|---|---|\n| 10 | 0.984 | 0.877 | 3.4 |\n| 50 | 0.984 | 0.877 | 3.5 |\n| 100 | 0.984 | 0.947 | 3.9 |\n| 200 | 0.984 | 0.984 | 5.0 |\n| 400 | 0.984 | 0.995 | 6.7 |",
+  "hnsw_pick_ef": 200,
+  "hnsw_pick_recall": 0.984,
+  "hnsw_pick_ms": 4.950300004566088,
+  "hnsw_ef10_recall": 0.87712,
+  "hnsw_ef400_recall": 0.9950399999999999,
+  "hnsw_ef400_ms": 6.685300002573058
+ },
+ "pipeline": {
+  "collection": "trials_M16",
+  "ef_search": 200,
+  "query_encoder": "BAAI/bge-base-en-v1.5",
+  "pool": "cls",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "chunking": "field",
+  "dense_chunks": 1000,
+  "exclusion_lambda": 0.0,
+  "bm25_depth": 1000,
+  "rrf_k": 100,
+  "demographic_filter": true,
+  "rerank_depth": 50,
+  "cross_encoder": "ncbi/MedCPT-Cross-Encoder",
+  "source": "numbers.json final_pipeline=hybrid+filter+rerank50"
+ },
+ "links": {
+  "repo": "https://github.com/ToukoUrsin/trial-scout-local",
+  "dataset": "https://www.kaggle.com/datasets/toukoursin/trial-scout-chroma-db-of-48714-clinical-trials",
+  "video": "(YouTube link added at submission)",
+  "writeup": "(Kaggle writeup link added at submission)",
+  "bench": "https://www.kaggle.com/code/toukoursin/trial-scout-bench"
+ },
+ "hnsw_laptop": {
+  "n_vectors": 172785,
+  "n_queries": 125,
+  "sweep": {
+   "modify_only_ef10": {
+    "recall50_vs_exact": 0.984,
+    "p50_ms": 5.045500001870096,
+    "stored_ef": 10
+   },
+   "modify_only_ef50": {
+    "recall50_vs_exact": 0.984,
+    "p50_ms": 4.43289999384433,
+    "stored_ef": 50
+   },
+   "modify_only_ef100": {
+    "recall50_vs_exact": 0.984,
+    "p50_ms": 4.905799985863268,
+    "stored_ef": 100
+   },
+   "modify_only_ef200": {
+    "recall50_vs_exact": 0.984,
+    "p50_ms": 4.57230000756681,
+    "stored_ef": 200
+   },
+   "modify_only_ef400": {
+    "recall50_vs_exact": 0.984,
+    "p50_ms": 4.603500012308359,
+    "stored_ef": 400
+   },
+   "modify_then_reopen_ef10": {
+    "recall50_vs_exact": 0.87712,
+    "p50_ms": 3.374499996425584,
+    "stored_ef": 10
+   },
+   "modify_then_reopen_ef50": {
+    "recall50_vs_exact": 0.87728,
+    "p50_ms": 3.5439000057522207,
+    "stored_ef": 50
+   },
+   "modify_then_reopen_ef100": {
+    "recall50_vs_exact": 0.9473600000000002,
+    "p50_ms": 3.881499986164272,
+    "stored_ef": 100
+   },
+   "modify_then_reopen_ef200": {
+    "recall50_vs_exact": 0.984,
+    "p50_ms": 4.950300004566088,
+    "stored_ef": 200
+   },
+   "modify_then_reopen_ef400": {
+    "recall50_vs_exact": 0.9950399999999999,
+    "p50_ms": 6.685300002573058,
+    "stored_ef": 400
+   }
+  }
+ },
+ "package": {
+  "chroma_db_bytes_before_vacuum": 3785191052,
+  "chroma_db_bytes": 2421332672,
+  "chunks": 172785
+ },
+ "chat_demo": {
+  "captured_at": "2026-12-06T01:12Z",
+  "machine": "Dell Precision 5520, Core i7-7820HQ, 16 GB, CPU only",
+  "yankee_ai": "1.0.4",
+  "provider": "Ollama provider -> server/ollama_shim.py -> llama-server b13023",
+  "model": "gemma-4-E2B-it Q4_K_M (same file as Yankee AI Native Local)",
+  "context": 8192,
+  "topic": "TREC CT 2022 topic 38 (essential tremor)",
+  "max_results": 3,
+  "snippet_chars": 160,
+  "library_results": [
+   "NCT00223743",
+   "NCT00080366",
+   "NCT00646451"
+  ],
+  "prompt_tokens": 1944,
+  "prompt_tps": 60.82,
+  "gen_tokens": 1071,
+  "gen_tps": 2.45,
+  "answer_s": 467.8,
+  "tool_decision_call": {
+   "prompt_tokens": 518,
+   "gen_tokens": 456,
+   "s": 185,
+   "note": "Yankee AI asks the model whether to use the enabled connector before answering"
+  },
+  "send_to_done_s": 696.5,
+  "source": "llama-server and ollama_shim logs, recording frames.json marks"
+ },
+ "laptop": {
+  "server_config": {
+   "rerank_depth": 20,
+   "ef_search": 200,
+   "dense_chunks": 1000,
+   "rrf_k": 100,
+   "exclusion_lambda": 0.0
+  },
+  "all": {
+   "ndcg10": 0.5329774875959282,
+   "p10": 0.4128
+  },
+  "tune_2021": {
+   "ndcg10": 0.5045303973274508,
+   "p10": 0.3666666666666667
+  },
+  "heldout_2022": {
+   "ndcg10": 0.5756481229986444,
+   "p10": 0.482
+  },
+  "n": 125,
+  "latency_ms": {
+   "p50": 15273.766900005285,
+   "p95": 21133.787799975835,
+   "max": 34226.362799992785
+  },
+  "stage_ms_p50": {
+   "embed_ms": 342.54510002210736,
+   "chroma_ms": 640.8310999977402,
+   "bm25_ms": 26.908100000582635,
+   "rerank_ms": 14001.52839999646,
+   "total_ms": 15267.273300007218
+  }
+ }
+}

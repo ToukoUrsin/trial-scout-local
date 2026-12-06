@@ -1,0 +1,18 @@
+{
+ "id": "toukoursin/trial-scout-package",
+ "title": "Trial Scout package",
+ "code_file": "package.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "competition_sources": [],
+ "dataset_sources": [],
+ "kernel_sources": [
+  "toukoursin/trial-scout-prep",
+  "toukoursin/trial-scout-bench"
+ ],
+ "model_sources": []
+}
